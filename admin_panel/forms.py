@@ -19,7 +19,8 @@ class ProductForm(forms.ModelForm):
             'description': forms.TextInput(attrs={'class': 'form-control'}),
             'cost': forms.NumberInput(attrs={'class': 'form-control'}),
             'price': forms.NumberInput(attrs={'class': 'form-control'}),
-            'image': forms.FileInput(attrs={'class': 'form-control'}),
+            'image': forms.FileInput(attrs={'class': 'form-control',
+                                            'onchange':'loadFile(event)'}),
         }
 
 # class OrderForm(forms.ModelForm):

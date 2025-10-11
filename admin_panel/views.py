@@ -84,7 +84,7 @@ def category_list(request):
 @login_required_decorator
 def product_create(request):
     model = Product()
-    form = ProductForm(request.POST,instance=model)
+    form = ProductForm(request.POST, request.FILES,instance=model)
     if request.POST and form.is_valid():
         form.save()
         return redirect('product_list')
@@ -97,7 +97,7 @@ def product_create(request):
 @login_required_decorator
 def product_edit(request,pk):
     model = Product.objects.get(pk=pk)
-    form = ProductForm(request.POST,instance=model)
+    form = ProductForm(request.POST,request.FILES,instance=model)
     if request.POST and form.is_valid():
         form.save()
         return redirect('product_list')
@@ -115,9 +115,9 @@ def product_delete(request,pk):
 
 @login_required_decorator
 def product_list(request):
-    product = Product.objects.all()
+    products = Product.objects.all()
     ctx={
-        'product':product
+        'products':products
     }
     return render(request,'dashboard/product/list.html',ctx)
 
