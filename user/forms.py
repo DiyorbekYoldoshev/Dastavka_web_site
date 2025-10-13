@@ -8,7 +8,7 @@ class CustomerForm(forms.ModelForm):
          fields = "__all__"
 
 
-class OrderFrom(forms.ModelForm):
+class OrderForm(forms.ModelForm):
 
     class Meta:
         model = Order

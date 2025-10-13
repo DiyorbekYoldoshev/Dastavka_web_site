@@ -69,7 +69,7 @@ def user_list(request):
     ctx = {
         'users':users
     }
-    return render(request, "dashboard/user/list.html",ctx)\
+    return render(request, "dashboard/user/list.html",ctx)
 
 @login_required_decarator
 def order_list(request):
@@ -93,6 +93,7 @@ def user_create(request):
     }
     return render(request, 'dashboard/user/form.html',ctx)
 
+
 @login_required_decarator
 def user_edit(request, pk):
     model = Customer.objects.get(pk=pk)
@@ -111,7 +112,7 @@ def user_edit(request, pk):
 def user_delete(request,pk):
     model = Customer.objects.get(pk=pk)
     model.delete()
-    return  redirect("category_list")
+    return  redirect("user_list")
 
 @login_required_decarator
 def category_create(request):

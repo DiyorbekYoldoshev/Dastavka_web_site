@@ -41,37 +41,34 @@ def index(request):
         'MEDIA_ROOT':MEDIA_ROOT,
     }
     response = render(request,'food/index.html',ctx)
-    response.set_cookie('new cookie','Hello')
+    response.set_cookie('greeting','Hello')
     return response
 
 def main_order(request):
     model = Customer()
     if request.POST:
         try:
-            model = Customer.objects.get(phone_number=request.POST.get('phone_number',''))
-
+            model = Customer.objects.get(phone_number=request.POST.get('phone_number', ''))
         except:
             model = Customer()
-        form = CustomerForm(request.POST,instance=model)
+        form = CustomerForm(request.POST, instance=model)
         if form.is_valid():
             customer = form.save()
-            formOrder = OrderFrom(request.POST or None,instance=Order())
+            formOrder = OrderForm(request.POST or None, instance=Order())  # <== to‘g‘ri nom
             if formOrder.is_valid():
-                order = formOrder.save(customer=customer)
-                print('Order:',order)
+                order = formOrder.save(commit=False)
+                order.customer = customer
+                order.save()
                 order_list = request.COOKIES.get('orders')
 
-                for key,value in json.loads(order_list).items():
+                for key, value in json.loads(order_list).items():
                     product = get_product_by_id(int(key))
-
-                    counts = value
-                    order_product = Order_Product(
-                        counts=counts,
+                    Order_Product.objects.create(
+                        count=value,
                         price=product['price'],
                         product_id=product['id'],
-                        order_id = order.id
+                        order_id=order.id
                     )
-                    order_product.save()
                 return redirect('index')
             else:
                 print(formOrder.errors)

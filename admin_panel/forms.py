@@ -28,12 +28,10 @@ class ProductForm(forms.ModelForm):
         }
 
 class UserForm(forms.ModelForm):
-    model = Customer
-    fields = "__all__"
-    widgets = {
-        'name':forms.TextInput(attrs={'class':'form-control'}),
-        'phone_number': forms.NumberInput(attrs={'class':'form-control'})
-
-
-
-    }
+    class Meta:
+        model = Customer
+        fields = "__all__"
+        widgets = {
+            'name': forms.TextInput(attrs={'class': 'form-control'}),
+            'phone_number': forms.NumberInput(attrs={'class': 'form-control'})
+        }
